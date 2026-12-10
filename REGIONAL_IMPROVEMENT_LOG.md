@@ -37,6 +37,8 @@ The complex assignment preserved pages 20–26, two characters, a 250-word parag
 
 The 15 existing Focus Mode state tests passed. Syntax checks passed for `lib/openai.js`, `public/app.js`, and `server.js`; `git diff --check` passed. I reviewed the actual local website as a student: the input, grade selector, privacy warning, teacher reminder, saved explanation, steps, progress, vocabulary help, submission checklist, and result actions were present. This is not a full interaction test of every feature. Live requests for the 22-case set used the same backend route as the website.
 
+After pushing, GitHub reported Vercel deployment success. The online homepage loaded with HTTP 200. Three additional requests to the deployed `/api/explain` route returned HTTP 200: the five-paragraph teacher direction received an explanation, the direct request to write the essay received a refusal with no steps, and the Spanish assignment received an explanation preserving five paragraphs and Friday. I also pasted the teacher direction into the actual online website and observed the summary, five numbered steps, progress, important requirement, teacher reminder, submission checklist, and result actions. That live response still added an unstated revision step, so the accuracy limitation above also applies online.
+
 ## Remaining limitations and future improvements
 
 - The AI sometimes adds unstated actions. Examples from this run: proofreading the essay, conducting an experiment, researching ecosystems, or assuming how to analyze a story. These should be presented as optional advice or omitted.
